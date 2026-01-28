@@ -27,3 +27,21 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+wallet= {}
+for tx in blockchain
+  from_user =tx["from_user"]
+  to_user = tx["to_user"]
+  amount = tx["amount"]
+  if wallet[to_user] == nil
+    wallet[to_user] = 0 
+  end
+
+  
+  wallet[to_user]=wallet[to_user]+amount
+  if wallet[from_user] != nil
+  wallet[from_user]=wallet[from_user]-amount
+  end
+end 
+for name, balance in wallet
+  puts "#{name}" + "'s KelloggCoin balance is #{balance}"
+end
